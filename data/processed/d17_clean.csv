@@ -1,0 +1,69 @@
+id,freq,operation,ease,find,speed,access,success,clarity,trust,satisfaction,comment,satisfied
+1,1,Transfert d’argent,,1.0,1.0,2.0,1.0,1.0,1.0,1.0,,0
+2,3,Transfert d’argent,4.0,3.0,3.0,3.0,2.0,3.0,2.0,4.0,,1
+3,1,Transfert d’argent,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,,0
+4,1,Autre,,1.0,1.0,1.0,,,1.0,1.0,,0
+5,1,Paiement de factures,4.0,3.0,3.0,2.0,3.0,3.0,3.0,3.0,,0
+6,1,Paiement de factures,4.0,4.0,4.0,5.0,5.0,4.0,3.0,4.0,Ajouter un rib,1
+7,4,Transfert d’argent,5.0,3.0,1.0,3.0,,4.0,2.0,2.0,Tabath llbanque ,0
+8,1,Transfert d’argent,3.0,3.0,2.0,2.0,4.0,2.0,2.0,3.0,,0
+9,3,Consultation ou gestion du compte,4.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,,0
+10,1,Autre,1.0,1.0,1.0,1.0,,1.0,1.0,1.0,Supprimer D17,0
+11,2,Paiement chez un commerçant,3.0,4.0,4.0,2.0,4.0,4.0,3.0,4.0,,1
+12,1,Recharge téléphonique,5.0,4.0,3.0,3.0,3.0,4.0,4.0,1.0,Ta3tina flouss kif namlou sign up ,0
+13,2,Paiement de factures,4.0,3.0,3.0,4.0,4.0,3.0,4.0,4.0,Supprimer les frais sur transfert et afficher l'historique sous version téléchargeable ,1
+14,3,Paiement de factures,4.0,3.0,3.0,1.0,4.0,3.0,3.0,3.0,enough with sobli 2dt bch nejbed 10dt,0
+15,1,Transfert d’argent,4.0,4.0,4.0,2.0,3.0,4.0,3.0,4.0,Facultatif,1
+16,2,Transfert d’argent,3.0,3.0,3.0,4.0,5.0,3.0,3.0,3.0,,0
+17,2,Transfert d’argent,4.0,3.0,3.0,4.0,3.0,3.0,3.0,3.0,,0
+18,2,Transfert d’argent,4.0,,4.0,1.0,3.0,4.0,3.0,4.0,,1
+19,1,Transfert d’argent,1.0,1.0,4.0,3.0,1.0,3.0,3.0,4.0,,1
+20,1,Recharge téléphonique,4.0,3.0,3.0,1.0,3.0,2.0,3.0,2.0,meilleure sécurité / ui ux,0
+21,1,Paiement de factures,2.0,3.0,1.0,2.0,3.0,2.0,1.0,2.0,Sécurité et UX,0
+22,4,Paiement de factures,5.0,5.0,4.0,2.0,5.0,5.0,5.0,4.0,,1
+23,2,Transfert d’argent,4.0,4.0,4.0,4.0,4.0,5.0,4.0,4.0,,1
+24,3,Paiement de factures,5.0,4.0,3.0,4.0,4.0,4.0,4.0,4.0,,1
+25,1,Recharge téléphonique,4.0,3.0,3.0,3.0,4.0,4.0,2.0,3.0,,0
+26,3,Transfert d’argent,4.0,3.0,3.0,3.0,3.0,4.0,4.0,4.0,,1
+27,1,Paiement de factures,4.0,4.0,3.0,3.0,3.0,2.0,3.0,3.0,,0
+28,1,Transfert d’argent,3.0,3.0,3.0,3.0,5.0,4.0,3.0,3.0,,0
+29,1,Transfert d’argent,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,,0
+30,1,Paiement de factures,4.0,,3.0,3.0,4.0,3.0,3.0,3.0,,0
+31,1,Recharge téléphonique,4.0,3.0,3.0,3.0,5.0,4.0,,4.0,,1
+32,1,Transfert d’argent,4.0,4.0,4.0,2.0,2.0,5.0,3.0,4.0,,1
+33,2,Transfert d’argent,4.0,3.0,3.0,3.0,3.0,4.0,3.0,3.0,,0
+34,4,Transfert d’argent,2.0,2.0,2.0,2.0,3.0,4.0,2.0,2.0,Oui,0
+35,1,Autre,4.0,4.0,3.0,2.0,4.0,4.0,3.0,4.0,,1
+36,2,Transfert d’argent,3.0,3.0,4.0,4.0,5.0,3.0,4.0,4.0,,1
+37,2,Transfert d’argent,5.0,5.0,4.0,2.0,4.0,3.0,2.0,4.0,,1
+38,3,Paiement de factures,3.0,2.0,3.0,1.0,3.0,4.0,2.0,2.0,,0
+39,2,Consultation ou gestion du compte,5.0,3.0,3.0,3.0,5.0,2.0,2.0,3.0,,0
+40,1,Consultation ou gestion du compte,4.0,3.0,4.0,,4.0,4.0,2.0,3.0,,0
+41,2,Transfert d’argent,4.0,3.0,3.0,3.0,4.0,4.0,3.0,4.0,,1
+42,1,Consultation ou gestion du compte,3.0,3.0,3.0,3.0,3.0,,3.0,3.0,,0
+43,1,Paiement de factures,4.0,4.0,3.0,3.0,3.0,3.0,2.0,4.0,,1
+44,1,Paiement de factures,5.0,4.0,3.0,4.0,5.0,4.0,4.0,4.0,,1
+45,1,Transfert d’argent,2.0,3.0,4.0,3.0,5.0,3.0,3.0,3.0,,0
+46,1,Transfert d’argent,5.0,4.0,3.0,2.0,2.0,2.0,1.0,3.0,,0
+47,2,Transfert d’argent,3.0,3.0,3.0,3.0,1.0,3.0,3.0,3.0,,0
+48,1,Paiement de factures,2.0,2.0,2.0,1.0,3.0,1.0,1.0,2.0,,0
+49,2,Consultation ou gestion du compte,5.0,4.0,3.0,4.0,4.0,3.0,2.0,4.0,,1
+50,2,Consultation ou gestion du compte,5.0,5.0,5.0,4.0,4.0,5.0,5.0,5.0,,1
+51,1,Autre,4.0,4.0,3.0,4.0,4.0,3.0,3.0,3.0,,0
+52,1,Consultation ou gestion du compte,4.0,4.0,2.0,4.0,4.0,3.0,1.0,3.0,,0
+53,1,Transfert d’argent,5.0,3.0,4.0,5.0,5.0,4.0,4.0,4.0,,1
+54,1,Transfert d’argent,3.0,3.0,3.0,4.0,3.0,4.0,3.0,4.0,,1
+55,1,Recharge téléphonique,4.0,4.0,3.0,3.0,3.0,4.0,3.0,4.0,,1
+56,2,Transfert d’argent,4.0,2.0,2.0,4.0,4.0,3.0,2.0,3.0,famech alfin 3al [nombre],0
+57,1,Transfert d’argent,3.0,3.0,4.0,3.0,3.0,3.0,4.0,4.0,,1
+58,2,Recharge téléphonique,4.0,4.0,3.0,4.0,5.0,4.0,2.0,3.0,,0
+59,1,Consultation ou gestion du compte,5.0,,4.0,2.0,4.0,4.0,3.0,4.0,,1
+60,2,Transfert d’argent,4.0,3.0,4.0,1.0,1.0,4.0,4.0,4.0,Ena siddik ou d17 behya,1
+61,3,Paiement chez un commerçant,5.0,5.0,5.0,4.0,4.0,5.0,3.0,5.0,,1
+62,1,Transfert d’argent,4.0,4.0,2.0,3.0,3.0,4.0,3.0,4.0,,1
+63,1,Transfert d’argent,4.0,4.0,3.0,3.0,4.0,3.0,2.0,2.0,,0
+64,1,Paiement de factures,5.0,3.0,4.0,,4.0,4.0,3.0,3.0,,0
+65,1,Paiement de factures,4.0,3.0,3.0,3.0,3.0,3.0,2.0,3.0,,0
+66,1,Consultation ou gestion du compte,2.0,2.0,3.0,4.0,3.0,2.0,3.0,3.0,,0
+67,3,Recharge téléphonique,4.0,3.0,3.0,,3.0,4.0,1.0,3.0,Développement de la sécurité des comptes,0
+68,2,Paiement de factures,4.0,4.0,4.0,4.0,4.0,4.0,3.0,4.0,,1

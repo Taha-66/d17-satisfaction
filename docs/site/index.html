@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide D17 satisfaction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear revision guide for two students, friendly but exact; every figure from the repo.
+   IDEA: the page behaves like a D17 postal parcel being opened: yellow postal fields, a phone that turns as you read.
+   PICTURE: a CSS 3D phone showing the app's verdict; later a 3D bar chart of the 68 satisfaction scores that rotates on scroll.
+   COLOUR and TYPE: postal yellow #ffc928 dominant, cobalt #1f48c9 support, coral #e04b3a accent for "against"; Fira Sans.
+   LAYOUT: full-width bands, content 1180px, split cards Taha / Helmy, accordions for concepts and oral questions. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf6,#121419);--panel:light-dark(#ffffff,#1b1e26);--ink:light-dark(#15171c,#eef0f4);
+  --muted:light-dark(#5b606b,#a3a9b6);--line:light-dark(#e4e1d8,#2c303b);
+  --y:#ffc928;--yd:light-dark(#f2b400,#ffcf3d);--blue:light-dark(#1f48c9,#7d9bff);--blue-s:light-dark(#e8edfc,#1c2546);
+  --red:light-dark(#d23f2f,#ff7a68);--red-s:light-dark(#fbe9e6,#3a1d1a);--grey:light-dark(#b9bdc6,#4a505d);
+  --hero-ink:#15171c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fira Sans",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--blue)}
+code,kbd{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--blue-s);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:#161a22;color:#e9edf5;padding:16px 18px;border-radius:12px;font:14px/1.55 ui-monospace,Consolas,monospace;margin:0 0 1em}
+pre code{background:none;padding:0;color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.lead{font-size:19px;color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+
+/* nav */
+nav{position:relative;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,18px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--blue-s);outline:none}
+@media(min-width:900px){nav{position:sticky;top:0}}
+
+/* hero */
+.hero{background:var(--y);color:var(--hero-ink);padding:clamp(40px,6vw,88px) max(5vw,18px) clamp(40px,5vw,72px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% 40%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
+.kicker{font-weight:700;font-size:15px;margin-bottom:14px;display:inline-flex;gap:8px;align-items:center}
+.hero p{font-size:19px;color:#2b2a22}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.stat{background:rgba(255,255,255,.62);border-radius:14px;padding:14px 14px 12px}
+.stat b{display:block;font:800 clamp(26px,3vw,36px)/1 "Fira Sans",sans-serif;white-space:nowrap}
+.stat span{font-size:14px;color:#3d3b30}
+
+/* 3D phone */
+.stage{perspective:1600px;display:grid;place-items:center;min-height:700px}
+.phone{position:relative;width:260px;height:520px;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-24deg)}
+.phone .f{position:absolute;left:50%;top:50%}
+.ph-front,.ph-back,.lay{width:260px;height:520px;border-radius:42px}
+/* the body: 17 stacked rounded slices make a rounded, metallic edge */
+.lay{transform:translate(-50%,-50%) translateZ(var(--z));
+  background:linear-gradient(90deg,#4f5562,#e3e7ee 4%,#8a919d 12%,#363b45 50%,#8a919d 88%,#e3e7ee 96%,#4f5562)}
+.ph-front{transform:translate(-50%,-50%) translateZ(11px);background:#07090c;padding:8px;
+  box-shadow:inset 0 0 0 1.5px #3a404b,inset 0 0 0 3px #07090c,inset 0 0 0 4px #565d69}
+.ph-back{transform:translate(-50%,-50%) rotateY(180deg) translateZ(11px);
+  background:radial-gradient(120% 70% at 30% 10%,#4d74ec,transparent 60%),linear-gradient(165deg,#2a54d6,#142d86);
+  display:grid;place-content:center;justify-items:center;gap:10px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.ph-back span{font:800 34px "Fira Sans",sans-serif;color:var(--y);letter-spacing:.02em}
+.big-mark{width:76px;height:76px;border-radius:22px;background:var(--y);color:#1f48c9;box-shadow:0 8px 20px rgba(0,0,0,.25)}.big-mark svg{width:44px;height:31px}
+.cam{position:absolute;top:16px;left:16px;width:98px;height:98px;border-radius:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.25)}
+.lens{position:absolute;width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 40% 38%,#5c7cff 0 8%,#0b1230 22%,#05070c 48%,#2f3542 52%,#121620 70%,#5a6170 100%)}
+.lens:nth-child(1){top:8px;left:8px}.lens:nth-child(2){bottom:8px;left:8px}
+.flash{position:absolute;right:13px;top:16px;width:12px;height:12px;border-radius:50%;background:radial-gradient(#fff6d8,#c9b780)}
+.btn{width:9px;height:var(--h);background:linear-gradient(90deg,#4f5562,#d4d9e1,#4f5562);border-radius:3px}
+.btn.r{transform:translate(-50%,-50%) translateY(var(--y)) rotateY(90deg) translateZ(131px)}
+.btn.l{transform:translate(-50%,-50%) translateY(var(--y)) rotateY(-90deg) translateZ(131px)}
+.screen{position:relative;height:100%;border-radius:34px;background:linear-gradient(180deg,#ffd447 0 47%,#fbfaf6 47%);color:#15171c;padding:10px 18px 16px;overflow:hidden;font:12px/1.35 "Fira Sans",sans-serif}
+.sbar{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:11px;margin:2px 4px 12px}
+.notch{width:80px;height:23px;border-radius:12px;background:#07090c;position:relative}.notch::after{content:"";position:absolute;right:8px;top:7px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#3b4f9a,#0b0f1c 60%)}
+.brand{display:flex;gap:10px;align-items:center}
+.brand b{display:block;font:800 22px/1 "Fira Sans",sans-serif;letter-spacing:-.01em}
+.brand small{font-size:11px;color:#4a4632}
+.mark{width:40px;height:40px;border-radius:11px;background:#1f48c9;color:#ffd447;display:grid;place-items:center;flex:none}
+.mark svg{width:24px;height:17px}
+.ring{width:132px;height:132px;margin:16px auto 6px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#1f48c9 calc(var(--p)*1%),rgba(21,23,28,.14) 0);box-shadow:0 10px 24px rgba(31,72,201,.25)}
+.ring>div{width:100px;height:100px;border-radius:50%;background:#fbfaf6;display:grid;place-content:center;text-align:center}
+.ring b{font:800 28px/1 "Fira Sans",sans-serif}
+.ring small{font-size:11px;color:#5b606b}
+.lbl{text-align:center;font-size:11px;color:#5b606b;margin:0 0 10px}
+.h{font:700 13px "Fira Sans",sans-serif;margin:0 0 6px}
+.cb{display:grid;grid-template-columns:64px 1fr 30px;gap:8px;align-items:center;margin:7px 0}
+.cb s{display:block;height:8px;border-radius:4px;text-decoration:none;background:linear-gradient(90deg,#1f48c9 var(--w),#e6e4dc var(--w))}
+.cb em{font-style:normal;font-weight:700;text-align:right}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.tiles div{background:#15171c;color:#fff;border-radius:12px;padding:9px 10px}
+.tiles b{display:block;font:800 20px/1 "Fira Sans",sans-serif;color:#ffd447}
+.tiles small{font-size:10.5px;color:#c9ccd4}
+.shadow{position:absolute;width:300px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,0,.38),rgba(60,40,0,.12) 60%,transparent);transform:translateY(372px);filter:blur(2px)}
+.float{transform-style:preserve-3d;scale:1.22}
+.ph-front::after{content:"";position:absolute;inset:0;border-radius:42px;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)}
+
+/* split */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.who{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.who header{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 20px "Fira Sans",sans-serif;flex:none}
+.taha .avatar{background:var(--y);color:#15171c}
+.helmy .avatar{background:var(--blue);color:#fff}
+.who h3{margin:0}
+.who ul{padding-left:1.1em;margin:.4em 0 1em}
+.who li{margin:.25em 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--blue-s)}
+.together{margin-top:20px;background:var(--blue);color:#fff;border-radius:18px;padding:24px 26px}
+.together h3{color:#fff}
+.together ol{margin:.3em 0 0;padding-left:1.3em}
+.together li{margin:.3em 0}
+
+/* pipeline */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:26px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 14px;position:relative}
+.step b{font-family:"Fira Sans",sans-serif;display:block;font-size:16px}
+.step span{font-size:14px;color:var(--muted)}
+.step .o{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+.o.t{background:var(--y);color:#15171c}.o.h{background:var(--blue);color:#fff}
+
+/* 3D chart */
+.chart-band{background:#15171c;color:#eef0f4;padding:0;overflow:clip}
+.chart-track{height:260vh;position:relative}
+.chart-sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:center;gap:24px;padding:0 max(4vw,18px);max-width:1400px;margin:0 auto}
+.chart-sticky p{color:#c3c8d3}
+.scene{position:relative;perspective:1500px;perspective-origin:50% 30%;height:min(82vh,720px)}
+.world{position:absolute;left:50%;top:50%;margin:-150px 0 0 -290px;width:580px;height:360px;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(-28deg)}
+.floor{position:absolute;left:-60px;top:calc(100% - 120px);width:700px;height:240px;transform:rotateX(90deg);border-radius:10px;
+  background:radial-gradient(closest-side,rgba(255,201,40,.10),transparent),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 124px),#1f2431}
+.bar{position:absolute;bottom:0;width:84px;height:var(--h);transform-style:preserve-3d;left:var(--x)}
+.bar>i{position:absolute;inset:0;display:block;border-radius:2px}
+.bar .fr{transform:translateZ(42px);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 100%,#fff 18%),var(--c) 30%,color-mix(in srgb,var(--c) 80%,#000))}
+.bar .bk{transform:rotateY(180deg) translateZ(42px);background:var(--c);filter:brightness(.55)}
+.bar .rt{transform:rotateY(90deg) translateZ(42px);background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));filter:brightness(.8)}
+.bar .lt{transform:rotateY(-90deg) translateZ(42px);background:var(--c);filter:brightness(.65)}
+.bar .tp{inset:auto;top:-42px;left:0;width:84px;height:84px;transform:rotateX(90deg);background:var(--c);filter:brightness(1.22)}
+.bar em{position:absolute;top:-82px;left:0;width:84px;text-align:center;font:800 34px "Fira Sans",sans-serif;font-style:normal;transform:translateZ(42px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.bar u{position:absolute;bottom:-40px;left:0;width:84px;text-align:center;text-decoration:none;font:700 20px "Fira Sans",sans-serif;color:#c3c8d3;transform:translateZ(54px)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+
+/* rows (spearman, contributions) */
+.rows{display:grid;gap:8px;margin:18px 0}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:16px}
+.row .track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.row .fill{height:100%;width:var(--w);background:var(--blue);border-radius:7px;transform-origin:left}
+.row .fill.ns{background:var(--grey)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+
+/* diverging contributions */
+.dv{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.axis{position:relative;height:16px}
+.axis::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--muted)}
+.axis s{position:absolute;top:2px;height:12px;border-radius:2px;text-decoration:none}
+.axis s.p{left:50%;width:var(--w);background:#2e8b57}
+.axis s.n{right:50%;width:var(--w);background:var(--red)}
+.dv b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font:800 clamp(40px,6vw,64px)/1 "Fira Sans",sans-serif;white-space:nowrap}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:700;background:var(--blue-s)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.win td{font-weight:700}
+
+/* formula */
+.formula{font:700 clamp(22px,3vw,30px) "Fira Sans",sans-serif;background:var(--y);color:#15171c;display:inline-block;padding:12px 20px;border-radius:12px;margin:4px 0 18px}
+
+/* details */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:15px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 22px/1 "Fira Sans",sans-serif;color:var(--blue);flex:none}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+details p{padding-bottom:6px}
+.own{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+
+.limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.limits div{background:var(--red-s);border-radius:14px;padding:16px 18px;font-size:16px}
+.limits b{display:block;font-family:"Fira Sans",sans-serif}
+
+footer{background:var(--y);color:#15171c;padding:36px max(5vw,18px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* simulator */
+.sim{background:var(--y);color:#15171c}
+.sim h2{max-width:20ch}
+.sim .lead{color:#3d3b30}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start;margin-top:22px}
+.panel{background:#fffdf6;border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(80,60,0,.14);color:#15171c}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.presets button{font:600 15px "Fira Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #15171c;background:transparent;color:#15171c;cursor:pointer}
+.presets button:hover{background:#15171c;color:#ffd447}
+.presets button:focus-visible,.seg input:focus-visible+span,.panel select:focus-visible{outline:3px solid #1f48c9;outline-offset:2px}
+.field{padding:12px 0;border-top:1px solid #ece7d6}
+.field:first-of-type{border-top:0}
+.fhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}
+.fhead b{font-weight:700;font-size:16px}
+.fhead span{font-size:14px;color:#5b606b;text-align:right}
+.panel select{width:100%;min-height:44px;font:16px "Fira Sans",sans-serif;border-radius:12px;border:1.5px solid #d9d3bf;background:#fff;color:#15171c;padding:0 12px}
+.seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;border-radius:12px;background:#f1ecdc;font-weight:700;font-size:15px;transition:background .15s,color .15s}
+.seg input:checked+span{background:#1f48c9;color:#fff}
+.seg input:hover:not(:checked)+span{background:#e6dfc8}
+.result{position:sticky;top:76px}
+.verdict2{font:800 clamp(30px,4vw,44px)/1 "Fira Sans",sans-serif;margin:0}
+.pct{font:800 clamp(56px,8vw,88px)/1 "Fira Sans",sans-serif;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.gauge{position:relative;height:14px;border-radius:7px;margin:26px 0 30px;background:linear-gradient(90deg,#f6d3cc 0 50%,#d3ead9 50% 100%)}
+.gauge .th{position:absolute;left:50%;top:-8px;bottom:-8px;width:2px;background:#15171c}
+.gauge .th::after{content:"seuil 50 %";position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:#5b606b}
+.gauge .avg,.gauge .me{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%}
+.gauge .avg{background:#fff;border:3px solid #15171c}
+.gauge .me{width:26px;height:26px;margin:-13px 0 0 -13px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:left .45s cubic-bezier(.2,.9,.3,1.1),background .3s}
+.gauge .lab{position:absolute;top:22px;font-size:12px;color:#5b606b;white-space:nowrap;transform:translateX(-50%)}
+.why{font-size:16px;margin:0 0 12px}
+.cbar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 56px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #ece7d6;font-size:15px}
+.cbar small{display:block;color:#5b606b;font-size:13px}
+.cax{position:relative;height:14px}
+.cax::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:#9aa0aa}
+.cax i{position:absolute;top:1px;height:12px;border-radius:3px;transition:width .4s ease,left .4s ease}
+.cbar b{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.legend2{display:flex;justify-content:space-between;font-size:13px;color:#5b606b;margin:8px 0 2px}
+.note2{font-size:13px;color:#5b606b;margin:12px 0 0}
+.pill{display:none}
+@media(max-width:900px){
+  .simgrid{grid-template-columns:minmax(0,1fr)}
+  .result{position:static}
+  .pill{display:flex;position:sticky;bottom:12px;z-index:5;margin-top:14px;justify-content:space-between;align-items:center;gap:10px;
+    background:#15171c;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+  .pill a{color:#ffd447;text-decoration:none;font-size:14px}
+}
+@media(max-width:600px){.seg[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pill span{white-space:nowrap}.pill a{font-size:13px;white-space:nowrap}
+  .panel{padding:16px}.cbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;font-size:14px}}
+
+/* scroll-driven motion (pure CSS); without support everything is simply static */
+@media (prefers-reduced-motion: no-preference){
+  .float{animation:bob 6s ease-in-out infinite}
+  @keyframes bob{0%,100%{translate:0 -10px}50%{translate:0 10px}}
+}
+@supports not (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .phone{animation:idle 14s ease-in-out infinite alternate}
+    @keyframes idle{from{transform:rotateX(10deg) rotateY(-30deg)}to{transform:rotateX(2deg) rotateY(30deg)}}
+    .world{animation:idle2 16s ease-in-out infinite alternate}
+    @keyframes idle2{from{transform:rotateX(-12deg) rotateY(-45deg)}to{transform:rotateX(-20deg) rotateY(25deg)}}
+  }
+}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .phone{animation:turn linear both;animation-timeline:scroll(root);animation-range:0 110vh}
+    @keyframes turn{0%{transform:rotateX(10deg) rotateY(-24deg) rotateZ(-2deg)}
+      35%{transform:rotateX(4deg) rotateY(28deg) rotateZ(1deg);animation-timing-function:ease-in-out}
+      70%{transform:rotateX(-2deg) rotateY(150deg) rotateZ(2deg);animation-timing-function:ease-in-out}
+      100%{transform:rotateX(-8deg) rotateY(204deg) rotateZ(0deg)}}
+    .world{animation:orbit linear both;animation-timeline:--chart;animation-range:contain 0% contain 100%}
+    .chart-track{view-timeline:--chart block}
+    @keyframes orbit{0%{transform:rotateX(-6deg) rotateY(-62deg) scale(.92)}
+      40%{transform:rotateX(-16deg) rotateY(-22deg) scale(1);animation-timing-function:ease-in-out}
+      100%{transform:rotateX(-26deg) rotateY(38deg) scale(1.08)}}
+    .bar{animation:rise cubic-bezier(.2,.9,.25,1.15) both;animation-timeline:--chart;animation-range:contain var(--d) contain calc(var(--d) + 28%)}
+    @keyframes rise{from{height:0}}
+    .reveal{animation:up ease-out both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    @keyframes up{from{opacity:0;transform:translateY(36px)}}
+    .row .fill,.axis s{animation:grow ease-out both;animation-timeline:view();animation-range:entry 20% cover 45%}
+    @keyframes grow{from{transform:scaleX(0)}}
+    .axis s.n{transform-origin:right}
+  }
+}
+
+@media(max-width:960px){
+  .hero .wrap,.chart-sticky,.duo{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .qa,.limits{grid-template-columns:minmax(0,1fr)}
+  .chart-sticky{align-content:center;gap:0}
+  .scene{height:520px}
+  .world{scale:.78}
+  .stage{min-height:640px}.float{scale:1.1}
+}
+@media(max-width:600px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:110px minmax(0,1fr) 48px;font-size:14px}
+  .dv{grid-template-columns:100px minmax(0,1fr) 50px;font-size:14px}
+  .stage{min-height:560px}.float{scale:.95}
+  .scene{height:380px}.world{scale:.5}
+  .chart-sticky p{font-size:15px}
+  table{font-size:14px}th,td{padding:9px 10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Mini-projet Python · Sujet 2 · Guide d'étude</div>
+      <h1>Prédire et expliquer la satisfaction des utilisateurs de D17</h1>
+      <p>Tout ce qu'il faut comprendre pour défendre le projet à l'oral, et qui révise quoi : Taha prend les données et l'analyse, Helmy le modèle et l'application. Chacun doit pouvoir expliquer chaque chiffre de cette page.</p>
+      <div class="stats">
+        <div class="stat"><b>68</b><span>réponses réelles, 10–24 nov. 2026</span></div>
+        <div class="stat"><b>44 %</b><span>satisfaits (note 4 ou 5)</span></div>
+        <div class="stat"><b>0,78</b><span>exactitude en validation croisée</span></div>
+        <div class="stat"><b>0,85</b><span>ROC AUC (référence : 0,50)</span></div>
+      </div>
+    </div>
+    <div class="stage" aria-label="Téléphone en 3D : 44 % de satisfaits, facteurs principaux et scores du modèle">
+      <div class="shadow"></div>
+      <div class="float"><div class="phone">
+        <div class="f ph-back"><div class="cam"><i class="lens"></i><i class="lens"></i><i class="flash"></i></div><div class="mark big-mark"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M3 4 20 16 37 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></div><span>D17</span></div>
+        <i class="f lay" style="--z:-10.00px"></i><i class="f lay" style="--z:-8.75px"></i><i class="f lay" style="--z:-7.50px"></i><i class="f lay" style="--z:-6.25px"></i><i class="f lay" style="--z:-5.00px"></i><i class="f lay" style="--z:-3.75px"></i><i class="f lay" style="--z:-2.50px"></i><i class="f lay" style="--z:-1.25px"></i><i class="f lay" style="--z:0.00px"></i><i class="f lay" style="--z:1.25px"></i><i class="f lay" style="--z:2.50px"></i><i class="f lay" style="--z:3.75px"></i><i class="f lay" style="--z:5.00px"></i><i class="f lay" style="--z:6.25px"></i><i class="f lay" style="--z:7.50px"></i><i class="f lay" style="--z:8.75px"></i><i class="f lay" style="--z:10.00px"></i>
+        <i class="f btn l" style="--y:-120px;--h:28px"></i><i class="f btn l" style="--y:-70px;--h:46px"></i><i class="f btn l" style="--y:-16px;--h:46px"></i><i class="f btn r" style="--y:-80px;--h:70px"></i>
+        <div class="f ph-front"><div class="screen">
+          <div class="sbar"><span>9:41</span><span class="notch"></span><span>5G ▮</span></div>
+          <div class="brand"><div class="mark"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M3 4 20 16 37 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></div><div><b>D17</b><small>Enquête de satisfaction</small></div></div>
+          <div class="ring" style="--p:44"><div><b>44 %</b><small>satisfaits</small></div></div>
+          <p class="lbl">30 sur 68 répondants</p>
+          <p class="h">Ce qui compte le plus</p>
+          <div class="cb"><span>Rapidité</span><s style="--w:100%"></s><em>0,66</em></div>
+          <div class="cb"><span>Confiance</span><s style="--w:86%"></s><em>0,57</em></div>
+          <div class="cb"><span>Trouver</span><s style="--w:80%"></s><em>0,53</em></div>
+          <div class="cb"><span>Clarté</span><s style="--w:79%"></s><em>0,52</em></div>
+          <div class="tiles"><div><b>0,78</b><small>exactitude</small></div><div><b>0,85</b><small>AUC</small></div></div>
+        </div></div>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#partage">Qui fait quoi</a><a href="#pipeline">Le pipeline</a><a href="#donnees">Données</a>
+  <a href="#modeles">Modèles</a><a href="#explication">Explication</a><a href="#simulateur">Simulateur</a><a href="#notions">Notions</a>
+  <a href="#limites">Limites</a><a href="#commandes">Commandes</a>
+</div></nav>
+
+<main>
+<section class="band" id="partage"><div class="wrap">
+  <h2 class="reveal">Le partage du travail : chacun sa moitié, puis on échange</h2>
+  <p class="lead reveal">Le sujet compte quatre étapes et trois validations. On les coupe en deux blocs de même poids. Chacun maîtrise à fond sa moitié, puis l'explique à l'autre.</p>
+  <div class="split">
+    <article class="who taha reveal">
+      <header><div class="avatar">T</div><div><h3>Taha · Données et analyse</h3><span class="small">Étapes 1 et 2 · validations 1 et 2</span></div></header>
+      <ul>
+        <li>Le questionnaire : les 11 questions, pourquoi une échelle de 1 à 5 et l'option « Non concerné »</li>
+        <li>La collecte : 68 réponses anonymes (63 le premier jour), export Excel</li>
+        <li><code>clean.py</code> : notes en nombres, « Non concerné » en valeur manquante, masquage des numéros, cible <code>satisfied</code></li>
+        <li><code>explore.py</code> : moyenne, Spearman, Kruskal-Wallis</li>
+        <li><code>figures.py</code> : histogramme, matrice de corrélation, coefficients</li>
+        <li>Les 14 commentaires libres, classés à la main</li>
+      </ul>
+      <div class="tags"><span>Likert</span><span>Spearman</span><span>p-value</span><span>Kruskal-Wallis</span><span>Cible binaire</span><span>Anonymisation</span></div>
+    </article>
+    <article class="who helmy reveal">
+      <header><div class="avatar">H</div><div><h3>Helmy · Modèle et application</h3><span class="small">Étapes 3 et 4 · validation 3 et démonstration</span></div></header>
+      <ul>
+        <li><code>model.py</code> : le pipeline, les trois modèles, la validation croisée 5 × 10</li>
+        <li>Les métriques : exactitude, F1, exactitude équilibrée, ROC AUC</li>
+        <li>Pourquoi la régression logistique, et le coefficient négatif d'« opérations abouties »</li>
+        <li><code>explain.py</code> : contribution = w × z, base de 39 %</li>
+        <li><code>app.py</code> et l'exécutable PyInstaller</li>
+        <li>La démonstration : profils A (11 %) et B (91 %), à refaire dans le simulateur</li>
+      </ul>
+      <div class="tags"><span>Standardisation</span><span>One-hot</span><span>Fuite de données</span><span>L2, C = 0,3</span><span>ROC AUC</span><span>SHAP</span></div>
+    </article>
+  </div>
+  <div class="together reveal">
+    <h3>Ensemble, en trois séances</h3>
+    <ol>
+      <li><b>Chacun sa partie</b> : lire sa moitié de cette page, relancer ses scripts, refaire les chiffres soi-même.</li>
+      <li><b>Explication croisée</b> : Taha explique les données à Helmy, Helmy explique le modèle à Taha, sans notes.</li>
+      <li><b>Mise en commun</b> : chacun reprend la partie de l'autre et la présente à son tour, chiffres compris.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" id="pipeline" style="background:var(--blue-s)"><div class="wrap">
+  <h2 class="reveal">Du questionnaire à l'exécutable, en six fichiers</h2>
+  <p class="reveal">Chaque étape lit le fichier produit par la précédente. Relancer toute la chaîne prend moins d'une minute.</p>
+  <div class="flow">
+    <div class="step reveal"><span class="o t">Taha</span><b>Questionnaire</b><span>Google Forms anonyme, 11 questions, export .xlsx</span></div>
+    <div class="step reveal"><span class="o t">Taha</span><b>clean.py</b><span>68 × 13 colonnes dans <code>d17_clean.csv</code>, seul fichier de données publié</span></div>
+    <div class="step reveal"><span class="o t">Taha</span><b>explore.py · figures.py</b><span>Statistiques, corrélations, graphiques</span></div>
+    <div class="step reveal"><span class="o h">Helmy</span><b>model.py</b><span>3 modèles, 50 évaluations chacun, modèle final en .joblib</span></div>
+    <div class="step reveal"><span class="o h">Helmy</span><b>explain.py</b><span>Contributions exactes de chaque réponse</span></div>
+    <div class="step reveal"><span class="o h">Helmy</span><b>app.py → .exe</b><span>Interface Tkinter, exécutable Windows de 93 Mo</span></div>
+  </div>
+</div></section>
+
+<section class="chart-band" id="donnees" aria-label="Distribution de la satisfaction en 3D">
+  <div class="chart-track">
+    <div class="chart-sticky">
+      <div>
+        <span class="o t" style="font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">Partie de Taha</span>
+        <h2 style="margin-top:14px">Les notes 3 et 4 font 55 réponses sur 68</h2>
+        <p>Satisfaction globale : moyenne 3,25 sur 5, écart-type 0,90, médiane 3. Avec seulement 4 notes « 1 » et 2 notes « 5 », un modèle à cinq classes n'aurait presque rien pour apprendre les extrêmes : on prédit donc <b style="color:var(--y)">satisfait (4 ou 5)</b> contre non satisfait (1 à 3), 30 contre 38.</p>
+        <div class="legend"><span style="--k:#7c8496">Non satisfait : 38</span><span style="--k:#ffc928">Satisfait : 30</span></div>
+        <p class="small" style="color:#9aa1ae;margin-top:14px">Faites défiler : l'histogramme tourne.</p>
+      </div>
+      <div class="scene">
+        <div class="world">
+          <div class="floor"></div>
+          <div class="bar" style="--h:48px;--x:0px;--c:#7c8496;--d:0%"><i class="bk"></i><i class="lt"></i><i class="rt"></i><i class="fr"></i><i class="tp"></i><em>4</em><u>1</u></div>
+          <div class="bar" style="--h:84px;--x:124px;--c:#7c8496;--d:7%"><i class="bk"></i><i class="lt"></i><i class="rt"></i><i class="fr"></i><i class="tp"></i><em>7</em><u>2</u></div>
+          <div class="bar" style="--h:324px;--x:248px;--c:#7c8496;--d:14%"><i class="bk"></i><i class="lt"></i><i class="rt"></i><i class="fr"></i><i class="tp"></i><em>27</em><u>3</u></div>
+          <div class="bar" style="--h:336px;--x:372px;--c:#ffc928;--d:21%"><i class="bk"></i><i class="lt"></i><i class="rt"></i><i class="fr"></i><i class="tp"></i><em>28</em><u>4</u></div>
+          <div class="bar" style="--h:24px;--x:496px;--c:#ffc928;--d:28%"><i class="bk"></i><i class="lt"></i><i class="rt"></i><i class="fr"></i><i class="tp"></i><em>2</em><u>5</u></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="duo">
+    <div class="reveal">
+      <h2>La rapidité est le critère le plus lié à la satisfaction</h2>
+      <p>Corrélation de Spearman entre chaque critère et la note globale, sur les paires complètes. Six critères sont significatifs (p &lt; 0,01) ; en gris, les deux qui ne le sont pas.</p>
+      <div class="rows">
+        <div class="row"><span>Rapidité</span><div class="track"><div class="fill" style="--w:66%"></div></div><b>+0,66</b></div>
+        <div class="row"><span>Confiance (données)</span><div class="track"><div class="fill" style="--w:57%"></div></div><b>+0,57</b></div>
+        <div class="row"><span>Trouver la fonction</span><div class="track"><div class="fill" style="--w:53%"></div></div><b>+0,53</b></div>
+        <div class="row"><span>Clarté des écrans</span><div class="track"><div class="fill" style="--w:52%"></div></div><b>+0,52</b></div>
+        <div class="row"><span>Accès au service</span><div class="track"><div class="fill" style="--w:34%"></div></div><b>+0,34</b></div>
+        <div class="row"><span>Facilité d'utilisation</span><div class="track"><div class="fill" style="--w:32%"></div></div><b>+0,32</b></div>
+        <div class="row"><span>Opérations abouties</span><div class="track"><div class="fill ns" style="--w:20%"></div></div><b>+0,20</b></div>
+        <div class="row"><span>Fréquence d'usage</span><div class="track"><div class="fill ns" style="--w:18%"></div></div><b>+0,18</b></div>
+      </div>
+      <p class="small">Corrélation n'est pas causalité : un utilisateur satisfait peut aussi juger l'application plus rapide.</p>
+    </div>
+    <div class="reveal">
+      <h3>Les profils diffèrent peu</h3>
+      <p>Kruskal-Wallis ne trouve pas de différence significative selon la fréquence (p = 0,08) ni selon l'opération (p = 0,44, groupes d'au moins 3 personnes).</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Opération principale</th><th class="n">n</th><th class="n">Moyenne</th></tr></thead>
+        <tbody>
+          <tr><td>Transfert d'argent</td><td class="n">30</td><td class="n">3,33</td></tr>
+          <tr><td>Paiement de factures</td><td class="n">16</td><td class="n">3,25</td></tr>
+          <tr><td>Consultation du compte</td><td class="n">9</td><td class="n">3,44</td></tr>
+          <tr><td>Recharge téléphonique</td><td class="n">7</td><td class="n">2,86</td></tr>
+          <tr><td>Autre</td><td class="n">4</td><td class="n">2,25</td></tr>
+          <tr><td>Paiement chez un commerçant</td><td class="n">2</td><td class="n">4,50</td></tr>
+        </tbody>
+      </table></div>
+      <h3 style="margin-top:26px">14 commentaires, lus à la main</h3>
+      <p>Trop peu pour une analyse automatique, et souvent en dialecte tunisien en lettres latines. Thèmes : frais (2), fonctions demandées comme un RIB ou le virement vers une banque (3), sécurité et ergonomie (3), rejet (1), avis positif (1), non exploitables (4). Leurs auteurs sont moins satisfaits : 2,71 contre 3,25 en moyenne.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="modeles" style="background:var(--blue-s)"><div class="wrap">
+  <span class="o h" style="font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">Partie de Helmy</span>
+  <h2 class="reveal" style="margin-top:14px">Deux modèles aussi bons l'un que l'autre : on garde le plus simple</h2>
+  <div class="duo">
+    <div class="reveal">
+      <p>Prédicteurs : fréquence, opération et les sept critères. La note globale n'en fait jamais partie. Imputation par la médiane et standardisation sont <b>dans</b> le pipeline, donc apprises sur les plis d'apprentissage seulement : aucune fuite de données.</p>
+      <p>Un découpage unique 80/20 ne laisserait que 14 réponses de test, où une erreur vaut 7 points. On fait donc une <b>validation croisée stratifiée à 5 plis, répétée 10 fois</b> : 50 scores sur des données jamais vues.</p>
+      <pre><code>cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=42)
+"logistic L2 (C=0.3)": LogisticRegression(C=0.3, max_iter=2000)
+"random forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=3)</code></pre>
+    </div>
+    <div class="reveal">
+      <div class="scroll"><table>
+        <thead><tr><th>Modèle</th><th class="n">Exactitude</th><th class="n">F1</th><th class="n">Exact. équil.</th><th class="n">AUC</th></tr></thead>
+        <tbody>
+          <tr><td>Référence (classe majoritaire)</td><td class="n">0,56</td><td class="n">0,00</td><td class="n">0,50</td><td class="n">0,50</td></tr>
+          <tr class="win"><td>Régression logistique</td><td class="n">0,78 ± 0,10</td><td class="n">0,73</td><td class="n">0,77</td><td class="n">0,85</td></tr>
+          <tr><td>Forêt aléatoire</td><td class="n">0,75 ± 0,11</td><td class="n">0,69</td><td class="n">0,74</td><td class="n">0,85</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small" style="margin-top:8px">Moyennes sur 50 plis, ± écart-type entre plis. Source : <code>reports/model_results.json</code>.</p>
+      <h3 style="margin-top:20px">Pourquoi la régression logistique</h3>
+      <ol style="padding-left:1.2em">
+        <li>L'écart avec la forêt (0,781 contre 0,754) est bien plus petit que la variation entre plis (0,10) : égalité.</li>
+        <li>Plus simple, moins de surapprentissage sur 68 réponses ; la pénalité L2 stabilise des critères corrélés.</li>
+        <li>Son explication de chaque prédiction est exacte, pas approchée : c'est ce que demande l'étape 4.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:28px">
+    <h3>Coefficients du modèle final (critères standardisés, en log-odds)</h3>
+    <div class="rows">
+      <div class="row"><span>Rapidité</span><div class="track"><div class="fill" style="--w:75%"></div></div><b>+0,75</b></div>
+      <div class="row"><span>Clarté des écrans</span><div class="track"><div class="fill" style="--w:69%"></div></div><b>+0,69</b></div>
+      <div class="row"><span>Confiance</span><div class="track"><div class="fill" style="--w:65%"></div></div><b>+0,65</b></div>
+      <div class="row"><span>Trouver la fonction</span><div class="track"><div class="fill" style="--w:53%"></div></div><b>+0,53</b></div>
+      <div class="row"><span>Accès · Facilité · Fréquence</span><div class="track"><div class="fill ns" style="--w:18%"></div></div><b>≤ 0,18</b></div>
+    </div>
+    <p><b>Le piège à connaître :</b> « opérations abouties » a un coefficient de −0,22 alors que sa corrélation avec la satisfaction est positive (+0,20). Ce critère est corrélé aux autres (accès : 0,43), qui portent déjà l'information : c'est de la colinéarité sur peu de données, pas un effet réel. L'application l'affiche comme « effet faible ». Lecture d'un coefficient : e<sup>0,75</sup> ≈ 2,1, donc un écart-type de plus en rapidité multiplie environ par 2 la cote d'être satisfait, le reste étant fixé.</p>
+  </div>
+</div></section>
+
+<section class="band" id="explication"><div class="wrap">
+  <span class="o h" style="font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">Partie de Helmy</span>
+  <h2 class="reveal" style="margin-top:14px">Chaque prédiction se décompose exactement, réponse par réponse</h2>
+  <div class="formula reveal">contribution = w × z</div>
+  <p class="reveal"><b>w</b> est le coefficient du modèle, <b>z</b> la réponse standardisée, mesurée par rapport au <b>répondant moyen</b> de l'enquête (39 % de probabilité d'être satisfait). En log-odds, les contributions s'additionnent exactement du répondant moyen jusqu'à la probabilité affichée ; <code>explain.py</code> le vérifie par une assertion. Pour un modèle linéaire, ce sont les valeurs SHAP, calculées sans bibliothèque ni approximation.</p>
+  <div class="duo">
+    <div class="card reveal">
+      <h3>Profil A · mécontent de la rapidité</h3>
+      <p class="small">Rapidité 1, confiance 2, trouver 4, clarté 4, abouties 5, 1 à 3 fois par mois, accès N/C, transfert d'argent.</p>
+      <div class="big" style="color:var(--red)">11 %</div><p class="small">Non satisfait (moyenne : 39 %)</p>
+      <div class="dv"><span>Rapidité</span><div class="axis"><s class="n" style="--w:45%"></s></div><b>−1,79</b></div>
+      <div class="dv"><span>Confiance</span><div class="axis"><s class="n" style="--w:13%"></s></div><b>−0,51</b></div>
+      <div class="dv"><span>Trouver</span><div class="axis"><s class="p" style="--w:12%"></s></div><b>+0,46</b></div>
+      <div class="dv"><span>Clarté</span><div class="axis"><s class="p" style="--w:12%"></s></div><b>+0,46</b></div>
+      <div class="dv"><span>Abouties</span><div class="axis"><s class="n" style="--w:8%"></s></div><b>−0,32</b></div>
+      <div class="dv"><span>Opération</span><div class="axis"><s class="p" style="--w:4%"></s></div><b>+0,17</b></div>
+    </div>
+    <div class="card reveal">
+      <h3>Profil B · globalement content</h3>
+      <p class="small">Profil par défaut, puis les sept critères à 4.</p>
+      <div class="big" style="color:#2e8b57">91 %</div><p class="small">Satisfait</p>
+      <div class="dv"><span>Confiance</span><div class="axis"><s class="p" style="--w:21%"></s></div><b>+0,85</b></div>
+      <div class="dv"><span>Rapidité</span><div class="axis"><s class="p" style="--w:20%"></s></div><b>+0,78</b></div>
+      <div class="dv"><span>Trouver</span><div class="axis"><s class="p" style="--w:12%"></s></div><b>+0,46</b></div>
+      <div class="dv"><span>Clarté</span><div class="axis"><s class="p" style="--w:12%"></s></div><b>+0,46</b></div>
+      <div class="dv"><span>Accès</span><div class="axis"><s class="p" style="--w:5%"></s></div><b>+0,20</b></div>
+      <div class="dv"><span>Abouties</span><div class="axis"><s class="n" style="--w:3%"></s></div><b>−0,10</b></div>
+    </div>
+  </div>
+  <p class="small reveal" style="margin-top:14px">Valeurs obtenues avec <code>predict_explain</code> du dépôt. Profil par défaut de l'application (toutes les notes à 3) : « Non satisfait », 33 %. Les qualificatifs affichés : effet fort ≥ 1, modéré ≥ 0,4, faible ≥ 0,1, sinon négligeable.</p>
+</div></section>
+
+<section class="band sim" id="simulateur"><div class="wrap">
+  <span class="o h" style="font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">Partie de Helmy</span>
+  <h2 style="margin-top:14px">Simulateur : composez un profil, le modèle répond</h2>
+  <p class="lead">Ce simulateur refait dans le navigateur exactement le calcul du modèle retenu (régression logistique entraînée sur les 68 réponses) : mêmes coefficients, même standardisation, même médiane pour « N/C ». Chaque clic met à jour la probabilité et l'explication.</p>
+  <div class="simgrid">
+    <form class="panel" id="simform" aria-label="Réponses du profil simulé">
+      <div class="presets" role="group" aria-label="Profils prêts à l'emploi">
+        <button type="button" data-p="reset">Réinitialiser</button>
+        <button type="button" data-p="A">Profil A · très lent</button>
+        <button type="button" data-p="B">Profil B · content</button>
+        <button type="button" data-p="max">Tout à 5</button>
+        <button type="button" data-p="min">Tout à 1</button>
+      </div>
+      <div class="field"><div class="fhead"><b>Opération principale</b></div>
+        <select id="op" aria-label="Opération principale"></select></div>
+      <div id="fields"></div>
+      <div class="pill" aria-hidden="true"><span id="pillTxt">…</span><a href="#simres">Voir l'explication ↓</a></div>
+    </form>
+    <div class="panel result" id="simres" aria-live="polite">
+      <p class="verdict2" id="verdict">…</p>
+      <p class="pct" id="pct">…</p>
+      <p class="small" style="color:#5b606b;margin:0">de probabilité d'être satisfait (note 4 ou 5)</p>
+      <div class="gauge" aria-hidden="true"><i class="th"></i><i class="avg" id="gAvg"></i><i class="me" id="gMe"></i>
+        <span class="lab" id="lAvg">○ répondant moyen</span></div>
+      <p class="why" id="why"></p>
+      <div class="legend2"><span>← contre la satisfaction</span><span>en faveur →</span></div>
+      <div id="bars"></div>
+      <p class="note2">Barres : effet de chaque réponse par rapport au répondant moyen de l'enquête, en log-odds ; elles s'additionnent exactement. Associations observées sur 68 réponses, pas des causes.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="notions" style="background:var(--blue-s)"><div class="wrap">
+  <h2 class="reveal">Les notions à savoir expliquer en une phrase</h2>
+  <div class="qa">
+    <details><summary><span>Échelle de Likert<span class="own o t">Taha</span></span></summary><p>Réponse graduée de 1 à 5. Donnée ordinale : l'ordre compte, mais l'écart entre 2 et 3 n'est pas forcément celui entre 4 et 5.</p></details>
+    <details><summary><span>Corrélation de Spearman<span class="own o t">Taha</span></span></summary><p>Corrélation calculée sur les rangs, de −1 à +1. Adaptée à des notes ordinales et à des liens monotones non linéaires, d'où Spearman plutôt que Pearson.</p></details>
+    <details><summary><span>p-value<span class="own o t">Taha</span></span></summary><p>Probabilité d'observer un résultat au moins aussi marqué s'il n'y avait aucun lien. p &lt; 0,05 : lien peu probablement dû au hasard. Elle ne mesure pas la force du lien.</p></details>
+    <details><summary><span>Kruskal-Wallis<span class="own o t">Taha</span></span></summary><p>Test non paramétrique qui compare plusieurs groupes sans supposer de loi normale : l'équivalent sur les rangs d'une ANOVA.</p></details>
+    <details><summary><span>Imputation par la médiane<span class="own o t">Taha</span></span></summary><p>« Non concerné » devient une valeur manquante (14 valeurs, 12 répondants), remplacée par la médiane des plis d'apprentissage. On garde ces personnes au lieu de les supprimer.</p></details>
+    <details><summary><span>Anonymisation<span class="own o t">Taha</span></span></summary><p>Ni nom, ni e-mail, ni connexion ; horodatage supprimé ; numéros et e-mails masqués dans les commentaires ; export brut jamais publié.</p></details>
+    <details><summary><span>Standardisation et one-hot<span class="own o h">Helmy</span></span></summary><p>z = (x − moyenne) / écart-type rend les coefficients comparables. L'opération (6 modalités) devient 6 colonnes 0/1, sans ordre artificiel.</p></details>
+    <details><summary><span>Fuite de données<span class="own o h">Helmy</span></span></summary><p>Utiliser une information du test pendant l'apprentissage, par exemple une médiane calculée sur tout le jeu. Évitée en plaçant le prétraitement dans le pipeline.</p></details>
+    <details><summary><span>Régularisation L2, C = 0,3<span class="own o h">Helmy</span></span></summary><p>Pénalise la somme des carrés des coefficients. C est l'inverse de la force : 0,3 pénalise plus que le défaut (1). Fixé a priori, pas optimisé.</p></details>
+    <details><summary><span>F1, exactitude équilibrée, AUC<span class="own o h">Helmy</span></span></summary><p>F1 : précision et rappel de la classe « satisfait ». Exactitude équilibrée : moyenne des rappels des deux classes. AUC : probabilité de classer un satisfait au-dessus d'un non satisfait ; 0,5 = hasard.</p></details>
+    <details><summary><span>Régression logistique<span class="own o h">Helmy</span></span></summary><p>Score linéaire en log-odds, s = w₀ + Σ wⱼzⱼ (constante −0,53), transformé en probabilité par la sigmoïde 1 / (1 + e<sup>−s</sup>). « Satisfait » si p ≥ 0,5.</p></details>
+    <details><summary><span>PyInstaller<span class="own o h">Helmy</span></span></summary><p>Emballe Python, les bibliothèques et le modèle dans un seul .exe. <code>--collect-all sklearn</code> est obligatoire : PyInstaller ne voit pas scikit-learn caché derrière le fichier joblib.</p></details>
+  </div>
+</div></section>
+
+<section class="band" id="limites" style="background:var(--blue-s)"><div class="wrap">
+  <h2 class="reveal">Les limites du projet</h2>
+  <div class="limits">
+    <div class="reveal"><b>Petit échantillon</b>68 réponses par diffusion de proximité ; scores qui varient d'environ 0,10 d'un pli à l'autre.</div>
+    <div class="reveal"><b>Hyperparamètres fixés</b>Pas de recherche par grille ; trois modèles seulement, dont la référence.</div>
+    <div class="reveal"><b>Colinéarité</b>Le signe négatif d'« opérations abouties » n'est pas un effet réel.</div>
+    <div class="reveal"><b>Commentaires</b>Classés à la main, sans analyse automatique du texte.</div>
+    <div class="reveal"><b>Questionnaire</b>Pas d'intention de réutilisation, d'accessibilité ni de qualité globale.</div>
+    <div class="reveal"><b>Exécutable</b>Testé seulement sur la machine de développement, non signé.</div>
+  </div>
+</div></section>
+
+<section class="band" id="commandes"><div class="wrap">
+  <h2 class="reveal">Relancer tout le projet</h2>
+  <p class="reveal">PowerShell, depuis la racine du dépôt. L'export brut (<code>data/raw/*.xlsx</code>) n'est pas sur GitHub : <code>clean.py</code> ne tourne que sur la machine qui l'a ; les autres scripts partent de <code>data/processed/d17_clean.csv</code>.</p>
+  <pre class="reveal"><code>python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python src\clean.py      # export -> data/processed/d17_clean.csv
+.\.venv\Scripts\python src\explore.py    # statistiques, Spearman, Kruskal-Wallis
+.\.venv\Scripts\python src\model.py      # validation croisée + models/d17_model.joblib
+.\.venv\Scripts\python src\figures.py    # figures du compte rendu
+.\.venv\Scripts\python src\app.py        # application</code></pre>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>Taha Mabrouk et Helmy Achour</b> · MP2L · Programmation avancée en Python</span>
+  <span>Chiffres issus des scripts du dépôt, données du 10 au 24 novembre 2026</span>
+</div></footer>
+<script>
+{
+const M={"num":["freq","ease","find","speed","access","success","clarity","trust"],"median":[1,4,3,3,3,4,3.5,3],"mean":[1.632353,3.794118,3.220588,3.088235,2.882353,3.529412,3.382353,2.75],"scale":[0.855852,0.948045,0.888581,0.870012,1.007755,1.006897,0.920029,0.945189],"w":[0.119386,0.135816,0.526373,0.747339,0.179295,-0.221418,0.686376,0.645065],"ops":["Autre","Consultation ou gestion du compte","Paiement chez un commerçant","Paiement de factures","Recharge téléphonique","Transfert d’argent"],"wop":[0.00205,-0.099643,0.079825,-0.020795,-0.197962,0.233992],"base":-0.46715,"opMean":0.067241};
+const F=[
+ {k:"freq",t:"Fréquence d'usage (3 derniers mois)",s:"Fréquence",o:["< 1 / mois","1–3 / mois","Chaque semaine","Chaque jour"],w:["Moins d'une fois par mois","Une à trois fois par mois","Une à plusieurs fois par semaine","Tous les jours ou presque"],nc:false},
+ {k:"ease",t:"Facilité d'utilisation",s:"Facilité",w:["Très difficile","Difficile","Ni difficile ni facile","Facile","Très facile"],nc:true},
+ {k:"find",t:"Trouver la fonction recherchée",s:"Trouver la fonction",w:["Très difficilement","Difficilement","Moyennement","Facilement","Très facilement"],nc:true},
+ {k:"speed",t:"Rapidité de réponse",s:"Rapidité",w:["Très lente","Lente","Moyenne","Rapide","Très rapide"],nc:false},
+ {k:"access",t:"Accès au service quand on en a besoin",s:"Accès au service",w:["Jamais ou presque","Rarement","Parfois","Souvent","Toujours ou presque"],nc:true},
+ {k:"success",t:"Opérations qui aboutissent",s:"Opérations abouties",w:["Jamais ou presque","Rarement","Parfois","Souvent","Toujours ou presque"],nc:true},
+ {k:"clarity",t:"Clarté des écrans et messages",s:"Clarté des écrans",w:["Très mauvaise","Mauvaise","Moyenne","Bonne","Très bonne"],nc:true},
+ {k:"trust",t:"Confiance dans la protection des données",s:"Confiance",w:["Très faible","Faible","Moyen","Élevé","Très élevé"],nc:true}];
+const form=document.getElementById('simform'), op=document.getElementById('op');
+op.innerHTML=M.ops.map((o,i)=>`<option value="${i}">${o.replace('’',"'")}</option>`).join('');
+document.getElementById('fields').innerHTML=F.map(f=>{
+  const opts=(f.o||["1","2","3","4","5"]).map((l,i)=>[String(i+1),l]); if(f.nc) opts.push(["nc","N/C"]);
+  return `<div class="field"><div class="fhead"><b>${f.t}</b><span id="w-${f.k}"></span></div>
+    <div class="seg" style="--n:${opts.length}" role="radiogroup" aria-label="${f.t}">${opts.map(([v,l])=>
+    `<label><input type="radio" name="${f.k}" value="${v}"><span>${l}</span></label>`).join('')}</div></div>`}).join('');
+const sig=z=>1/(1+Math.exp(-z)), fr=(x,d=2)=>x.toFixed(d).replace('.',',').replace('-','−');
+const strength=a=>a>=1?"effet fort":a>=.4?"effet modéré":a>=.1?"effet faible":"effet négligeable";
+const P={reset:{freq:1,ease:3,find:3,speed:3,access:3,success:3,clarity:3,trust:3,op:5},
+ A:{freq:2,ease:3,find:4,speed:1,access:"nc",success:5,clarity:4,trust:2,op:5},
+ B:{freq:1,ease:4,find:4,speed:4,access:4,success:4,clarity:4,trust:4,op:5},
+ max:{freq:4,ease:5,find:5,speed:5,access:5,success:5,clarity:5,trust:5,op:5},
+ min:{freq:1,ease:1,find:1,speed:1,access:1,success:1,clarity:1,trust:1,op:5}};
+function set(p){for(const f of F){const r=form.querySelector(`input[name=${f.k}][value="${p[f.k]}"]`); if(r) r.checked=true} op.value=p.op; run()}
+function run(){
+  const steps=[];
+  F.forEach(f=>{const j=M.num.indexOf(f.k), v=form.querySelector(`input[name=${f.k}]:checked`).value;
+    const x=v==="nc"?M.median[j]:+v, c=M.w[j]*(x-M.mean[j])/M.scale[j];
+    document.getElementById('w-'+f.k).textContent=v==="nc"?"Non concerné":f.w[x-1]||"";
+    steps.push({s:f.s,a:v==="nc"?"Non concerné":f.w[x-1],c})});
+  const oi=+op.value; steps.push({s:"Type d'opération",a:M.ops[oi].replace('’',"'"),c:M.wop[oi]-M.opMean});
+  const z=M.base+steps.reduce((a,s)=>a+s.c,0), p=sig(z), ok=p>=.5, pc=Math.round(p*100), base=Math.round(sig(M.base)*100);
+  steps.sort((a,b)=>Math.abs(b.c)-Math.abs(a.c));
+  const col=ok?"#2e8b57":"#d23f2f";
+  const vd=document.getElementById('verdict'); vd.textContent=ok?"Satisfait":"Non satisfait"; vd.style.color=col;
+  document.getElementById('pct').textContent=pc+" %";
+  const me=document.getElementById('gMe'); me.style.left=(p*100)+"%"; me.style.background=col;
+  document.getElementById('gAvg').style.left=base+"%"; document.getElementById('lAvg').style.left=base+"%";
+  document.getElementById('lAvg').textContent=`○ répondant moyen ${base} %`;
+  const top=steps[0];
+  document.getElementById('why').textContent=`La réponse qui pèse le plus est « ${top.s} » (${top.a.toLowerCase()}), ${top.c>=0?"en faveur de":"contre"} la satisfaction. Répondant moyen : ${base} % ; ce profil : ${pc} %.`;
+  document.getElementById('bars').innerHTML=steps.map(s=>{const w=Math.min(Math.abs(s.c)/2.2,1)*50, pos=s.c>=0;
+    return `<div class="cbar"><span>${s.s}<small>${s.a} · ${strength(Math.abs(s.c))}</small></span>
+      <div class="cax"><i style="left:${pos?50:50-w}%;width:${w}%;background:${pos?"#2e8b57":"#d23f2f"}"></i></div><b>${s.c>=0?"+":""}${fr(s.c)}</b></div>`}).join('');
+  document.getElementById('pillTxt').textContent=`${ok?"Satisfait":"Non satisfait"} · ${pc} %`;
+}
+form.addEventListener('change',run);
+form.addEventListener('submit',e=>e.preventDefault());
+form.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>set(P[b.dataset.p])));
+set(P.reset);
+}
+</script>
+</body>
+</html>
